@@ -1,0 +1,19 @@
+{
+  "name": "spoons",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "ui": "esbuild src/main.jsx --bundle --minify --jsx=automatic --outfile=src/react.bundle.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "esbuild": "0.25.5"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  }
+}
