@@ -3,5 +3,4 @@ const N=[['kcal','Energy','kcal',2000],['protein','Protein','g',50],['fibre','Fi
 ['vitD','Vitamin D','µg',5],['vitE','Vitamin E','mg',12],['vitK','Vitamin K','µg',75],['b9','Folate (B9)','µg',200],['b6','Vitamin B6','mg',1.4],['magnesium','Magnesium','mg',375],['zinc','Zinc','mg',10],['potassium','Potassium','mg',2000],['iodine','Iodine','µg',150],['selenium','Selenium','µg',55]];
 // app choice: per serving, below 25% of daily = low; above 40% = high
 const LOW=['protein','fibre','vitC','vitA','b12','iron','calcium','omega3','vitD','vitE','vitK','b9','b6','magnesium','zinc','potassium','iodine','selenium'],HIGH=['sat','sugar','salt'],MIN=.25,MAX=.4;
-// usual lunch or dinner: 25-35% of 2000 kcal
-const MEAL=[500,700],SCALE=1200;
+

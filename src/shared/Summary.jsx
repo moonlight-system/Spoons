@@ -7,6 +7,9 @@ function Meter({label,value,unit,range:[lo,hi],note}){
     <div className="meter" role="img" aria-label={`${text}, ${lo}-${hi}`}><i style={{left:pc(lo)+'%',width:Math.max(0,pc(hi)-pc(lo))+'%'}}/><b style={{left:pc(value)+'%'}}/></div>
     <div className="ticks"><span style={{left:pc(lo)+'%'}}>{lo}</span><span style={{left:pc(hi)+'%'}}>{hi}</span></div>{note&&<small>{T('Shaded: your target range')}</small>}</div>;
 }
-export const Meters=({tot,note})=><>{db.showCal&&<Meter label="Energy" note={note} value={tot[0]||0} unit="kcal" range={db.cal}/>}{db.showProt&&<Meter label="Protein" note={note} value={tot[1]||0} unit="g" range={db.prot}/>}</>;
+export const Meters=({tot,note})=><div className="meters">
+  {db.showCal&&<Meter label="Energy" note={note} value={tot[0]||0} unit="kcal" range={db.cal}/>}
+  {db.showProt&&<Meter label="Protein" note={note} value={tot[1]||0} unit="g" range={db.prot}/>}
+</div>;
 
-export const Tags=({items})=><><p>{DIETS.filter(d=>!violations(items,d).length).map(d=><span className="tag" key={d}>{T(d)}</span>)}</p><small>{T('Guessed from ingredients. Always check the labels.')}</small></>;
+export const Tags=({items,note})=><><p>{DIETS.filter(d=>!violations(items,d).length).map(d=><span className="tag" key={d}>{T(d)}</span>)}</p>{note&&<small>{T('Guessed from ingredients. Always check the labels.')}</small>}</>;

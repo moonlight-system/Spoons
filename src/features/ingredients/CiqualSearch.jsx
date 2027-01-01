@@ -11,11 +11,11 @@ function search(query){
   return hits.sort((a,b)=>a.name.length-b.name.length).slice(0,40);
 }
 
-export default function CiqualSearch({onPick}){
+export default function CiqualSearch({onPick,id='r-csearch',label='Search ingredients',placeholder='Search the CIQUAL database'}){
   const [query,setQuery]=useState(''),[open,setOpen]=useState(false);
   const hits=open?search(query):null;
   return <>
-    <label>{T('Search ingredients')}<input id="r-csearch" type="search" placeholder={T('Search the CIQUAL database')} value={query}
+    <label>{T(label)}<input id={id} type="search" placeholder={T(placeholder)} value={query}
       onChange={e=>{setQuery(e.target.value);setOpen(true)}}/></label>
     <div className="hits">{hits&&(hits.length?hits.map((h,i)=><button key={i} onClick={()=>{setQuery(h.name);setOpen(false);onPick(h)}}>{h.name}</button>):<p>{T('No match')}</p>)}</div>
   </>;

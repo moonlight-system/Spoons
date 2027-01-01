@@ -13,7 +13,10 @@ export default function StepsStep({recipe,items}){
     save();load(null);
   };
   const up=n=>update(()=>{[steps[n-1],steps[n]]=[steps[n],steps[n-1]]});
-  const remove=id=>update(()=>{recipe.steps=steps.filter(s=>s.id!==id)});
+  const remove=id=>update(()=>{
+    recipe.steps=steps.filter(s=>s.id!==id);
+    if(stepEdit===id){stepEdit=null;setDraft({text:'',ids:[]})}
+  });
   return <>
     <h3>{T('Steps')}</h3>
     {steps.map((s,n)=><div className="item" key={s.id}>

@@ -3,7 +3,7 @@ import {useState} from 'react';
 export default function IngredientList({onEdit,onDelete}){
   const [sure,setSure]=useState(null);
   const remove=i=>{
-    if([...db.rec,db.draft,db.editing].some(r=>r?.items.some(x=>x.id===i.id))){alert(i.name+': '+T('Recipes'));return}
+    if([...db.rec,db.draft,db.editing].some(r=>r?.items?.some(x=>x.id===i.id))){alert(i.name+': '+T('Used in recipes'));return}
     if(sure!==i.id){setSure(i.id);return}
     onDelete(i.id);
   };

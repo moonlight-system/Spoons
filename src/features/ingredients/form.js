@@ -16,3 +16,6 @@ export function toIngredient(f,old){
   return{value:{id:old?.id||uid(),name,packQ:q,packU:f.packU,pw,d,pack:q?toGrams(q,f.packU,m):null,price:opt(f.price),
     kind:+f.kind,flags:f.touched?f.flags:old?.flags,est:old?.est,n:f.n.map(opt)}};
 }
+
+// turns a CIQUAL/USDA search hit into a complete ingredient for db.ing
+export const ingredientFromHit=h=>toIngredient({...suggestFor(blank(),h.name),kind:h.kind,n:N.map((_,j)=>h.n[j]??'')}).value;

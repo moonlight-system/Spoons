@@ -6,7 +6,7 @@ function balance(tot){
     if(LOW.includes(k))score+=Math.min(1,tot[j]/(d*MIN));
     if(HIGH.includes(k))score-=3*Math.max(0,tot[j]/(d*MAX)-1);
   });
-  return score+Math.min(1,(at('mono')+at('poly'))/(2*at('sat')||1))-3*Math.max(0,tot[0]/db.cal[1]-1);
+  return score+Math.min(1,(at('mono')+at('poly'))/(2*at('sat')||1))-3*Math.max(0,tot[0]/(db.cal[1]||1)-1);
 }
 const unbalanced=tot=>{const at=k=>tot[N.findIndex(n=>n[0]===k)];
   return N.some(([k,,,d],j)=>LOW.includes(k)&&tot[j]<d*MIN||HIGH.includes(k)&&tot[j]>d*MAX)||at('mono')+at('poly')<2*at('sat')};
@@ -27,5 +27,5 @@ function suggestions(r){
     if(!adds.length)return;
     used.add(name);found.push({...c,gain,adds});
   });
-  return found.sort((a,b)=>b.gain-a.gain).slice(0,8);
+  return found.sort((a,b)=>b.gain-a.gain);
 }
